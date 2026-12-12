@@ -17,7 +17,13 @@ void fragment() {
 	color *= COLOR;
 	ALBEDO = color.rgb;
 	ALPHA = color.a;
-	ALPHA_SCISSOR=0.01;
+	
+	vec2 d = UV;
+	d -= 0.5;
+	d = abs(d);
+	d /= 16.0;
+	ALPHA_SCISSOR = max(d.x, d.y);
+	
 	METALLIC = 0.5;
 	SPECULAR = 0.0;
 	ROUGHNESS = 0.9;
