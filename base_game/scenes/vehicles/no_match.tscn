@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=2]
+[gd_scene load_steps=48 format=2]
 
 [ext_resource path="res://scripts/vehicles/no_match.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/muzzle_flash_cpu.tscn" type="PackedScene" id=2]
@@ -29,8 +29,7 @@
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=27]
 [ext_resource path="res://scripts/world/shadow_setter.gd" type="Script" id=28]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=29]
-[ext_resource path="res://resources/fonts/PixeloidMono.ttf" type="DynamicFontData" id=30]
-[ext_resource path="res://scripts/cameras_&_ui/score_label.gd" type="Script" id=31]
+[ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=30]
 [ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=32]
 [ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=33]
 [ext_resource path="res://scenes/gadgets/shield.tscn" type="PackedScene" id=34]
@@ -43,10 +42,6 @@ friction = 0.5
 
 [sub_resource type="ConvexPolygonShape" id=6]
 points = PoolVector3Array( 0.877, 0.365, 2.267, -0.877, 0.365, 2.267, 0.57, 0.658, 1.981, -0.57, 0.658, 1.981, 0.7, 1.208, -0.08, -0.7, 1.208, -0.08, 0.97, 0.893, -0.359, -0.97, 0.893, -0.359, 0.836, 0.757, -2.111, -0.836, 0.757, -2.111, 0.898, 0.202, -2.245, -0.898, 0.202, -2.245, 0.936, 0.09, 2.272, -0.936, 0.09, 2.272, 1.02, 0.063, -2.08, -1.02, 0.063, -2.08 )
-
-[sub_resource type="DynamicFont" id=19]
-size = 9
-font_data = ExtResource( 30 )
 
 [sub_resource type="CapsuleShape" id=17]
 radius = 0.3
@@ -300,16 +295,6 @@ material/0 = ExtResource( 16 )
 script = ExtResource( 28 )
 required_setting = 3
 
-[node name="ScoreLabel" type="Label3D" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0 )
-portal_mode = 3
-pixel_size = 0.003
-billboard = 1
-double_sided = false
-fixed_size = true
-font = SubResource( 19 )
-script = ExtResource( 31 )
-
 [node name="ShotPositionLeft" type="RayCast" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33467, 0.290357, 2.41948 )
 enabled = true
@@ -365,6 +350,8 @@ shape = SubResource( 17 )
 
 [node name="Shield" parent="Body" instance=ExtResource( 34 )]
 transform = Transform( 1.865, 0, 0, 0, 1.202, 0, 0, 0, 3.056, 0, 0.461255, 0 )
+
+[node name="ScoreLabel" parent="Body" instance=ExtResource( 30 )]
 
 [node name="MuzzleFlashLeft" parent="Body" instance=ExtResource( 9 )]
 transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.334172, 0.290247, 2.41935 )

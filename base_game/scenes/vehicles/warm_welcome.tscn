@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=2]
+[gd_scene load_steps=46 format=2]
 
 [ext_resource path="res://scripts/vehicles/warm_welcome.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/muzzle_flash_cpu.tscn" type="PackedScene" id=2]
@@ -29,8 +29,7 @@
 [ext_resource path="res://scenes/gadgets/jump.tscn" type="PackedScene" id=27]
 [ext_resource path="res://scripts/world/shadow_setter.gd" type="Script" id=28]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=29]
-[ext_resource path="res://resources/fonts/PixeloidMono.ttf" type="DynamicFontData" id=30]
-[ext_resource path="res://scripts/cameras_&_ui/score_label.gd" type="Script" id=31]
+[ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=30]
 [ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=32]
 [ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=33]
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=34]
@@ -47,10 +46,6 @@ friction = 0.5
 
 [sub_resource type="ConvexPolygonShape" id=6]
 points = PoolVector3Array( 0.942, 0.646, 2.246, -0.942, 0.646, 2.246, 0.732, 1.283, 0.105, -0.732, 1.283, 0.105, 0.704, 1.271, -1.112, -0.704, 1.271, -1.112, 0.942, 0.903, -2.501, -0.942, 0.903, -2.501, 0.942, 0.178, -2.516, -0.942, 0.178, -2.516, 0.942, 0.032, 2.195, -0.942, 0.032, 2.195 )
-
-[sub_resource type="DynamicFont" id=19]
-size = 9
-font_data = ExtResource( 30 )
 
 [sub_resource type="CapsuleShape" id=17]
 radius = 0.3
@@ -232,16 +227,6 @@ material/0 = ExtResource( 13 )
 script = ExtResource( 28 )
 required_setting = 3
 
-[node name="ScoreLabel" type="Label3D" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0 )
-portal_mode = 3
-pixel_size = 0.003
-billboard = 1
-double_sided = false
-fixed_size = true
-font = SubResource( 19 )
-script = ExtResource( 31 )
-
 [node name="ShotPositionLeft" type="RayCast" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.718498, 1.04511, 2.32913 )
 enabled = true
@@ -297,6 +282,8 @@ shape = SubResource( 17 )
 
 [node name="Shield" parent="Body" instance=ExtResource( 35 )]
 transform = Transform( 1.949, 0, 0, 0, 1.307, 0, 0, 0, 3.201, 0, 0.592128, -0.133828 )
+
+[node name="ScoreLabel" parent="Body" instance=ExtResource( 30 )]
 
 [node name="MuzzleFlash" type="Spatial" parent="Body"]
 

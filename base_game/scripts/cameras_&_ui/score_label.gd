@@ -1,6 +1,8 @@
 extends Label3D
 
 
+const FIRST_PLACE := Color("ffdc67")
+
 export var height: float = 2.0
 
 
@@ -45,7 +47,12 @@ func _physics_process(_delta):
 
 
 func update_scores():
-	var score: float = get_parent().scoreboard_record.score
-	text = String(score) + "€"
-	score /= clamp(get_parent().scoreboard_record.find_first().score, 100, 1_000_000)
-	modulate = Color(1, 1, 1, score)
+	var record: ScoreboardRecord = get_parent().scoreboard_record
+	visible = record.score != 0
+	if record.score == 0:
+		return
+	text = String(record.score) + "€"
+	if record.rank == 1:
+		modulate = FIRST_PLACE
+	else:
+		modulate = Color.white

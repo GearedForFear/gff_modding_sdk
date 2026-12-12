@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=2]
+[gd_scene load_steps=65 format=2]
 
 [ext_resource path="res://scripts/vehicles/restless.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/muzzle_flash_cpu.tscn" type="PackedScene" id=2]
@@ -35,8 +35,7 @@
 [ext_resource path="res://resources/sounds/vehicles/hydraulic_strut_air_gas_shock_door_05.wav" type="AudioStream" id=33]
 [ext_resource path="res://scripts/world/shadow_setter.gd" type="Script" id=34]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=35]
-[ext_resource path="res://resources/fonts/PixeloidMono.ttf" type="DynamicFontData" id=36]
-[ext_resource path="res://scripts/cameras_&_ui/score_label.gd" type="Script" id=37]
+[ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=36]
 [ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=38]
 [ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=39]
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=40]
@@ -66,10 +65,6 @@ friction = 0.5
 
 [sub_resource type="ConvexPolygonShape" id=6]
 points = PoolVector3Array( 0.925, 0.485, 2.458, -0.925, 0.485, 2.458, 0.888, 1.094, 0.4, -0.888, 1.094, 0.4, 0.888, 1.094, -2.377, -0.888, 1.094, -2.377, 0.937, 0.067, 2.455, -0.937, 0.067, 2.455, 0.937, 0.079, -2.452, -0.937, 0.079, -2.452 )
-
-[sub_resource type="DynamicFont" id=19]
-size = 9
-font_data = ExtResource( 36 )
 
 [sub_resource type="Animation" id=7]
 length = 0.001
@@ -420,6 +415,8 @@ script = ExtResource( 51 )
 absorb_resource = ExtResource( 52 )
 deflect_resource = ExtResource( 53 )
 
+[node name="ScoreLabel" parent="Body" instance=ExtResource( 36 )]
+
 [node name="Spoiler" type="MeshInstance" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.986108, -2.17408 )
 mesh = ExtResource( 54 )
@@ -431,16 +428,6 @@ gadget_resource = ExtResource( 50 )
 anims/RESET = ExtResource( 57 )
 anims/in_out = ExtResource( 56 )
 anims/out_in = ExtResource( 58 )
-
-[node name="ScoreLabel" type="Label3D" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0 )
-portal_mode = 3
-pixel_size = 0.003
-billboard = 1
-double_sided = false
-fixed_size = true
-font = SubResource( 19 )
-script = ExtResource( 37 )
 
 [node name="ShotPositionShotgunMiddle" type="RayCast" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.377985, 2.48896 )

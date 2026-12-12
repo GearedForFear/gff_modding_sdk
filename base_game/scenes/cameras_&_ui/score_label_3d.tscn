@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://scripts/cameras_&_ui/score_label.gd" type="Script" id=1]
+[ext_resource path="res://resources/fonts/PixeloidMono.ttf" type="DynamicFontData" id=2]
+
+[sub_resource type="DynamicFont" id=26]
+size = 9
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 2 )
+
+[node name="ScoreLabel" type="Label3D"]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0 )
+visible = false
+portal_mode = 3
+cast_shadow = 0
+pixel_size = 0.003
+billboard = 1
+double_sided = false
+fixed_size = true
+alpha_cut = 1
+font = SubResource( 26 )
+script = ExtResource( 1 )

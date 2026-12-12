@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=2]
+[gd_scene load_steps=33 format=2]
 
 [ext_resource path="res://scripts/vehicles/suicide_door.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/nitro_flame.tscn" type="PackedScene" id=2]
@@ -20,8 +20,7 @@
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=18]
 [ext_resource path="res://resources/meshes/vehicles/suicide_door.tres" type="ArrayMesh" id=19]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=20]
-[ext_resource path="res://resources/fonts/PixeloidMono.ttf" type="DynamicFontData" id=21]
-[ext_resource path="res://scripts/cameras_&_ui/score_label.gd" type="Script" id=22]
+[ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=21]
 [ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=23]
 [ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=24]
 [ext_resource path="res://scenes/gadgets/shield.tscn" type="PackedScene" id=25]
@@ -37,10 +36,6 @@ friction = 0.5
 
 [sub_resource type="ConvexPolygonShape" id=6]
 points = PoolVector3Array( 0.942, 0.759, 2.528, -0.942, 0.759, 2.528, 0.876, 1.329, 0.268, -0.876, 1.329, 0.268, 0.583, 1.309, -0.993, -0.583, 1.309, -0.993, 0.904, 0.798, -2.404, -0.904, 0.798, -2.404, 0.97, 0.11, 2.608, -0.97, 0.11, 2.608, 0.97, 0.002, -0.903, -0.97, 0.002, -0.903, 0.955, 0.281, -2.633, -0.955, 0.281, -2.633 )
-
-[sub_resource type="DynamicFont" id=19]
-size = 9
-font_data = ExtResource( 21 )
 
 [node name="RootSpatial" type="Spatial"]
 _import_path = NodePath(".")
@@ -147,16 +142,6 @@ material/0 = ExtResource( 7 )
 script = ExtResource( 16 )
 required_setting = 3
 
-[node name="ScoreLabel" type="Label3D" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0 )
-portal_mode = 3
-pixel_size = 0.003
-billboard = 1
-double_sided = false
-fixed_size = true
-font = SubResource( 19 )
-script = ExtResource( 22 )
-
 [node name="LauncherFront" type="Spatial" parent="Body"]
 transform = Transform( -1, -8.74228e-08, 3.82137e-15, 0, -4.37114e-08, -1, 8.74228e-08, -1, 4.37114e-08, 0, 1.14033, -1.64765 )
 script = ExtResource( 28 )
@@ -188,6 +173,8 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.352, -6.14 )
 
 [node name="Shield" parent="Body" instance=ExtResource( 25 )]
 transform = Transform( 1.84, 0, 0, 0, 1.315, 0, 0, 0, 3.642, 0, 0.535057, -0.00730686 )
+
+[node name="ScoreLabel" parent="Body" instance=ExtResource( 21 )]
 
 [node name="ExplosionParticles" parent="Body" instance=ExtResource( 14 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
