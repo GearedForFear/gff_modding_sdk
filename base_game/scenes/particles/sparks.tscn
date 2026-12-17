@@ -5,14 +5,15 @@
 [ext_resource path="res://resources/materials/particles/sparks.material" type="Material" id=3]
 
 [sub_resource type="Gradient" id=5]
-colors = PoolColorArray( 1, 1, 1, 1, 1, 1, 1, 0 )
+offsets = PoolRealArray( 0, 0.116352, 1 )
+colors = PoolColorArray( 1, 1, 0.527344, 0, 1, 0.935841, 0.527344, 1, 1, 0.363281, 0, 0 )
 
 [sub_resource type="GradientTexture" id=6]
 gradient = SubResource( 5 )
 
 [sub_resource type="Curve" id=2]
 max_value = 2.0
-_data = [ Vector2( 0, 0 ), 0.0, 2.99892, 0, 0, Vector2( 1, 2 ), 0.274733, 0.0, 0, 0 ]
+_data = [ Vector2( 0, 0.534091 ), 0.0, 2.36191, 0, 0, Vector2( 1, 2 ), 0.274733, 0.0, 0, 0 ]
 
 [sub_resource type="CurveTexture" id=3]
 curve = SubResource( 2 )
