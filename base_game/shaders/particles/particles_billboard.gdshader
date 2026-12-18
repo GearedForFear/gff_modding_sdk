@@ -1,6 +1,5 @@
 shader_type spatial;
-render_mode unshaded;
-const vec3 Color = vec3(1.0, 0.97, 0.44);
+render_mode unshaded, blend_add;
 uniform sampler2D texture_albedo : hint_albedo;
 
 
@@ -11,20 +10,8 @@ void vertex() {
 }
 
 
-
-
 void fragment() {
-	ALBEDO = Color;
-	ALPHA = texture(texture_albedo, UV).a;
-	ALPHA_SCISSOR = 
-			float(((int(FRAGCOORD.x / 4.0) % 7
-			+ int(FRAGCOORD.y / 4.0) % 5
-			+ int(FRAGCOORD.x) % 3
-			+ int(FRAGCOORD.y)) % 4)) / 7.0
-			+ float(int(FRAGCOORD.x) % 11
-			+ int(FRAGCOORD.y) % 7) / 199.0
-			+ float(int(FRAGCOORD.x) % 5
-			+ int(FRAGCOORD.y) % 3) / 97.0
-			+ float(int(FRAGCOORD.x) % 2
-			+ int(FRAGCOORD.y) % 2) / 7.0 + 0.01;
+	ALBEDO = COLOR.rgb;
+	ALPHA = COLOR.a;
+	ALPHA *= texture(texture_albedo, UV).a;
 }

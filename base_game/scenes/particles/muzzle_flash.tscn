@@ -1,9 +1,16 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://resources/materials/particles/muzzle_flash.material" type="Material" id=1]
 
+[sub_resource type="Gradient" id=5]
+offsets = PoolRealArray( 0, 0.0849057, 0.531447, 1 )
+colors = PoolColorArray( 1, 1, 1, 0, 1, 0.93457, 0, 1, 1, 0.541992, 0, 0.780392, 1, 0.47168, 0, 0 )
+
+[sub_resource type="GradientTexture" id=6]
+gradient = SubResource( 5 )
+
 [sub_resource type="Curve" id=1]
-_data = [ Vector2( 0, 0.671591 ), 0.0, 0.0, 0, 0, Vector2( 0.173913, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
+_data = [ Vector2( 0, 0.380682 ), 0.0, 7.11177, 0, 0, Vector2( 0.173913, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0.6625 ), -0.688889, 0.0, 0, 0 ]
 
 [sub_resource type="CurveTexture" id=2]
 curve = SubResource( 1 )
@@ -13,6 +20,7 @@ gravity = Vector3( 0, 0, 0 )
 angle = 360.0
 angle_random = 1.0
 scale_curve = SubResource( 2 )
+color_ramp = SubResource( 6 )
 
 [sub_resource type="QuadMesh" id=4]
 material = ExtResource( 1 )
