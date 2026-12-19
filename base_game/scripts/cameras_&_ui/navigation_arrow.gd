@@ -18,9 +18,11 @@ func _ready():
 
 func _process(_delta):
 	var vehicle: CombatVehicle = get_node("../../../../../..")
-	if vehicle.alive:
-		var direction: Vector3 = vehicle.global_transform.origin.direction_to(\
-				vehicle.target.global_transform.origin)
-		transform.x = Vector2(direction.z, -direction.x).normalized()
-		transform.y = Vector2(direction.x, direction.z).normalized()
-		rotation += get_node("../../../..").rotation.y + PI
+	if not (vehicle.alive and is_instance_valid(vehicle.target)):
+		return
+	
+	var direction: Vector3 = vehicle.global_transform.origin.direction_to(\
+			vehicle.target.global_transform.origin)
+	transform.x = Vector2(direction.z, -direction.x).normalized()
+	transform.y = Vector2(direction.x, direction.z).normalized()
+	rotation += get_node("../../../..").rotation.y + PI

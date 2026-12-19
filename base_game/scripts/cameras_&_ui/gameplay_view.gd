@@ -27,6 +27,8 @@ func set_views(cameras: Array):
 	if containers.size() == 0:
 		return
 	update_containers()
+	yield(get_tree(), "idle_frame")
+	update_containers()
 
 
 func update_containers():

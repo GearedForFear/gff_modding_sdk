@@ -124,3 +124,7 @@ scene_path = "res://scenes/cameras_&_ui/menus/advanced.tscn"
 script = ExtResource( 1 )
 scene_path = "res://scenes/cameras_&_ui/gameplay_view.tscn"
 lock_escape = true
+
+[node name="PostGame" type="Node" parent="."]
+script = ExtResource( 1 )
+scene_path = "res://scenes/cameras_&_ui/menus/post_game.tscn"
