@@ -11,7 +11,7 @@ void vertex() {
 
 
 void fragment() {
-	ALBEDO = textureLod(SCREEN_TEXTURE, SCREEN_UV, 2.0).rgb * 4.0;
+	ALBEDO = textureLod(SCREEN_TEXTURE, SCREEN_UV, 2.0).rgb;
 	ALPHA = COLOR.a;
 	ALPHA *= texture(texture_albedo, UV).a;
 }

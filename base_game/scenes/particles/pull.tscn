@@ -4,7 +4,7 @@
 
 [sub_resource type="Gradient" id=5]
 offsets = PoolRealArray( 0, 0.368771, 1 )
-colors = PoolColorArray( 1, 1, 1, 0, 1, 1, 1, 0.117647, 1, 1, 1, 0 )
+colors = PoolColorArray( 1, 1, 1, 0, 1, 1, 1, 0.470588, 1, 1, 1, 0 )
 
 [sub_resource type="GradientTexture" id=6]
 gradient = SubResource( 5 )
