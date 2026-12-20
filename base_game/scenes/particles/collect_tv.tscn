@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://shaders/particles/collect_tv.gdshader" type="Shader" id=1]
+
+[sub_resource type="Curve" id=3]
+_data = [ Vector2( 0, 0.00227273 ), 0.0, 6.696, 0, 0, Vector2( 0.337243, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), -2.21429, 0.0, 0, 0 ]
+
+[sub_resource type="CurveTexture" id=4]
+curve = SubResource( 3 )
+
+[sub_resource type="ParticlesMaterial" id=1]
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3( 0, 4, 0 )
+scale_curve = SubResource( 4 )
+
+[sub_resource type="ShaderMaterial" id=5]
+shader = ExtResource( 1 )
+
+[sub_resource type="CubeMesh" id=2]
+material = SubResource( 5 )
+size = Vector3( 0.1, 0.1, 0.1 )
+
+[node name="Particles" type="Particles"]
+emitting = false
+amount = 36
+one_shot = true
+process_material = SubResource( 1 )
+draw_pass_1 = SubResource( 2 )

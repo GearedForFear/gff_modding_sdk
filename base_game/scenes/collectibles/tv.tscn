@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://resources/meshes/collectibles/screen.mesh" type="ArrayMesh" id=1]
 [ext_resource path="res://resources/meshes/collectibles/tv.mesh" type="ArrayMesh" id=2]
 [ext_resource path="res://resources/materials/collectibles/tv.material" type="Material" id=3]
 [ext_resource path="res://resources/materials/collectibles/screen.material" type="Material" id=4]
+[ext_resource path="res://scenes/particles/collect_tv.tscn" type="PackedScene" id=5]
 
 [sub_resource type="SphereShape" id=1]
 radius = 0.609
@@ -23,3 +24,6 @@ material/0 = ExtResource( 3 )
 cast_shadow = 0
 mesh = ExtResource( 1 )
 material/0 = ExtResource( 4 )
+
+[node name="Particles" parent="." instance=ExtResource( 5 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39312, 0 )
