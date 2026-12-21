@@ -2,20 +2,6 @@ class_name Rocket
 extends Boost
 
 
-func prepare(vehicle: VehicleBody):
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_array_to_garbage(\
-				[vehicle.get_node("RocketCPUParticles"),
-				vehicle.get_node("ReverseRocketCPUParticles")])
-	else:
-		DeletionManager.add_array_to_garbage(\
-				[vehicle.get_node("RocketParticles"),
-				vehicle.get_node("ReverseRocketParticles")])
-		vehicle.get_node("RocketCPUParticles").name = "RocketParticles"
-		vehicle.get_node("ReverseRocketCPUParticles").name \
-				= "ReverseRocketParticles"
-
-
 func use(vehicle: VehicleBody, input: int) -> float:
 	if Input.is_action_pressed(vehicle.controls.reverse):
 		if input == Inputs.PRESSED or input == Inputs.JUST_PRESSED:

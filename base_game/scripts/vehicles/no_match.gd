@@ -23,15 +23,6 @@ var next_out_right: int = cartridge_out.NONE
 
 func _ready():
 	get_node("../AnimationPlayerHeat").play("RESET")
-	
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_array_to_garbage([$MuzzleFlashLeftCPU,
-				$MuzzleFlashRightCPU])
-	else:
-		DeletionManager.add_array_to_garbage([$MuzzleFlashLeft,
-				$MuzzleFlashRight])
-		$MuzzleFlashLeftCPU.name = "MuzzleFlashLeft"
-		$MuzzleFlashRightCPU.name = "MuzzleFlashRight"
 
 
 func _physics_process(_delta):
@@ -172,20 +163,12 @@ func flame_left(var b: bool):
 		deal_flame_damage($FlameDamageBackLeft)
 		$LoopingAudio/FlameAudioLeft.stream_paused = false
 		
-		if gles3:
-			$FlamethrowerParticlesFrontLeft.emitting = true
-			$FlamethrowerParticlesBackLeft.emitting = true
-		else:
-			$FlamethrowerCPUParticlesFrontLeft.emitting = true
-			$FlamethrowerCPUParticlesBackLeft.emitting = true
+		$FlamethrowerParticlesFrontLeft.emitting = true
+		$FlamethrowerParticlesBackLeft.emitting = true
 	else:
 		$LoopingAudio/FlameAudioLeft.stream_paused = true
-		if gles3:
-			$FlamethrowerParticlesFrontLeft.emitting = false
-			$FlamethrowerParticlesBackLeft.emitting = false
-		else:
-			$FlamethrowerCPUParticlesFrontLeft.emitting = false
-			$FlamethrowerCPUParticlesBackLeft.emitting = false
+		$FlamethrowerParticlesFrontLeft.emitting = false
+		$FlamethrowerParticlesBackLeft.emitting = false
 
 
 func flame_right(var b: bool):
@@ -196,20 +179,12 @@ func flame_right(var b: bool):
 		deal_flame_damage($FlameDamageBackRight)
 		$LoopingAudio/FlameAudioRight.stream_paused = false
 		
-		if gles3:
-			$FlamethrowerParticlesFrontRight.emitting = true
-			$FlamethrowerParticlesBackRight.emitting = true
-		else:
-			$FlamethrowerCPUParticlesFrontRight.emitting = true
-			$FlamethrowerCPUParticlesBackRight.emitting = true
+		$FlamethrowerParticlesFrontRight.emitting = true
+		$FlamethrowerParticlesBackRight.emitting = true
 	else:
 		$LoopingAudio/FlameAudioRight.stream_paused = true
-		if gles3:
-			$FlamethrowerParticlesFrontRight.emitting = false
-			$FlamethrowerParticlesBackRight.emitting = false
-		else:
-			$FlamethrowerCPUParticlesFrontRight.emitting = false
-			$FlamethrowerCPUParticlesBackRight.emitting = false
+		$FlamethrowerParticlesFrontRight.emitting = false
+		$FlamethrowerParticlesBackRight.emitting = false
 
 
 func deal_flame_damage(var a: Area):

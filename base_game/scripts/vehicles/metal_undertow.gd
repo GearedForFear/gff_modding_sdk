@@ -71,8 +71,4 @@ func pull(var enable: bool):
 	else:
 		for n in saws:
 			n.hide_line()
-	if gles3:
-		$PullParticles.emitting = enable
-	else:
-		$PullCPUParticles.emitting = enable
 	$LoopingAudio/MagnetAudio.stream_paused = not enable

@@ -6,13 +6,8 @@ const LABEL_PATH = "../ReflectionsLabel"
 
 
 func _enter_tree():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		value = convert_to_slider_value(SettingsManager.get_config().get_value(
-				"graphics", "reflections", 0))
-	else:
-		editable = false
-		var label: Label = get_node(LABEL_PATH)
-		label.text = "Reflections: Incompatible"
+	value = convert_to_slider_value(SettingsManager.get_config().get_value(
+			"graphics", "reflections", 0))
 
 
 func update_label():

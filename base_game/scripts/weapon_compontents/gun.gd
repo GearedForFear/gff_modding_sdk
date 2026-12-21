@@ -10,13 +10,6 @@ var particles_set: int = 0
 
 func _enter_tree():
 	set_physics_process(false)
-	var particles_root: Spatial = get_node_or_null("ParticlesRoot")
-	if particles_root != null:
-		var gles3: bool = OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3
-		for set in particles_root.get_children():
-			for particles in set.get_children():
-				if particles.name.ends_with("CPU") == gles3:
-					DeletionManager.add_to_garbage(particles)
 
 
 func _physics_process(_delta):

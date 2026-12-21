@@ -24,17 +24,6 @@ var next_out: int = cartridge_out.NONE
 func _ready():
 	target = get_node("../..").target
 	set_as_toplevel(true)
-	
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_array_to_garbage([$MuzzleFlashMG/CPULeft,
-				$MuzzleFlashMG/CPURight, $MuzzleFlashLeft/CPUFront,
-				$MuzzleFlashLeft/CPUBack, $MuzzleFlashRight/CPUFront,
-				$MuzzleFlashRight/CPUBack])
-	else:
-		DeletionManager.add_array_to_garbage([$MuzzleFlashMG/Left,
-				$MuzzleFlashMG/Right, $MuzzleFlashLeft/Front,
-				$MuzzleFlashLeft/Back, $MuzzleFlashRight/Front,
-				$MuzzleFlashRight/Back])
 
 
 func _physics_process(_delta):

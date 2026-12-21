@@ -1,9 +1,7 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://scripts/pooling/pools.gd" type="Script" id=1]
-[ext_resource path="res://scripts/pooling/sparks_pool.gd" type="Script" id=2]
 [ext_resource path="res://scenes/collectibles/pickup.tscn" type="PackedScene" id=3]
-[ext_resource path="res://scenes/particles/sparks_cpu.tscn" type="PackedScene" id=4]
 [ext_resource path="res://scenes/particles/sparks.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/weapon_components/bullet.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/weapon_components/cartridge_case.tscn" type="PackedScene" id=7]
@@ -291,376 +289,289 @@ script = ExtResource( 1 )
 
 [node name="Area8" parent="Explosions" instance=ExtResource( 10 )]
 
-[node name="Money" type="Node" parent="."]
+[node name="Pickup" type="Node" parent="."]
 
-[node name="Area" parent="Money" instance=ExtResource( 3 )]
+[node name="Area" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area2" parent="Money" instance=ExtResource( 3 )]
+[node name="Area2" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area3" parent="Money" instance=ExtResource( 3 )]
+[node name="Area3" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area4" parent="Money" instance=ExtResource( 3 )]
+[node name="Area4" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area5" parent="Money" instance=ExtResource( 3 )]
+[node name="Area5" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area6" parent="Money" instance=ExtResource( 3 )]
+[node name="Area6" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area7" parent="Money" instance=ExtResource( 3 )]
+[node name="Area7" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area8" parent="Money" instance=ExtResource( 3 )]
+[node name="Area8" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area9" parent="Money" instance=ExtResource( 3 )]
+[node name="Area9" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area10" parent="Money" instance=ExtResource( 3 )]
+[node name="Area10" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area11" parent="Money" instance=ExtResource( 3 )]
+[node name="Area11" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area12" parent="Money" instance=ExtResource( 3 )]
+[node name="Area12" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area13" parent="Money" instance=ExtResource( 3 )]
+[node name="Area13" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area14" parent="Money" instance=ExtResource( 3 )]
+[node name="Area14" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area15" parent="Money" instance=ExtResource( 3 )]
+[node name="Area15" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area16" parent="Money" instance=ExtResource( 3 )]
+[node name="Area16" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area17" parent="Money" instance=ExtResource( 3 )]
+[node name="Area17" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area18" parent="Money" instance=ExtResource( 3 )]
+[node name="Area18" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area19" parent="Money" instance=ExtResource( 3 )]
+[node name="Area19" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area20" parent="Money" instance=ExtResource( 3 )]
+[node name="Area20" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area21" parent="Money" instance=ExtResource( 3 )]
+[node name="Area21" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area22" parent="Money" instance=ExtResource( 3 )]
+[node name="Area22" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area23" parent="Money" instance=ExtResource( 3 )]
+[node name="Area23" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area24" parent="Money" instance=ExtResource( 3 )]
+[node name="Area24" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area25" parent="Money" instance=ExtResource( 3 )]
+[node name="Area25" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area26" parent="Money" instance=ExtResource( 3 )]
+[node name="Area26" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area27" parent="Money" instance=ExtResource( 3 )]
+[node name="Area27" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area28" parent="Money" instance=ExtResource( 3 )]
+[node name="Area28" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area29" parent="Money" instance=ExtResource( 3 )]
+[node name="Area29" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area30" parent="Money" instance=ExtResource( 3 )]
+[node name="Area30" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area31" parent="Money" instance=ExtResource( 3 )]
+[node name="Area31" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area32" parent="Money" instance=ExtResource( 3 )]
+[node name="Area32" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area33" parent="Money" instance=ExtResource( 3 )]
+[node name="Area33" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area34" parent="Money" instance=ExtResource( 3 )]
+[node name="Area34" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area35" parent="Money" instance=ExtResource( 3 )]
+[node name="Area35" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area36" parent="Money" instance=ExtResource( 3 )]
+[node name="Area36" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area37" parent="Money" instance=ExtResource( 3 )]
+[node name="Area37" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area38" parent="Money" instance=ExtResource( 3 )]
+[node name="Area38" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area39" parent="Money" instance=ExtResource( 3 )]
+[node name="Area39" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area40" parent="Money" instance=ExtResource( 3 )]
+[node name="Area40" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area41" parent="Money" instance=ExtResource( 3 )]
+[node name="Area41" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area42" parent="Money" instance=ExtResource( 3 )]
+[node name="Area42" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area43" parent="Money" instance=ExtResource( 3 )]
+[node name="Area43" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area44" parent="Money" instance=ExtResource( 3 )]
+[node name="Area44" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area45" parent="Money" instance=ExtResource( 3 )]
+[node name="Area45" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area46" parent="Money" instance=ExtResource( 3 )]
+[node name="Area46" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area47" parent="Money" instance=ExtResource( 3 )]
+[node name="Area47" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area48" parent="Money" instance=ExtResource( 3 )]
+[node name="Area48" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area49" parent="Money" instance=ExtResource( 3 )]
+[node name="Area49" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area50" parent="Money" instance=ExtResource( 3 )]
+[node name="Area50" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area51" parent="Money" instance=ExtResource( 3 )]
+[node name="Area51" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area52" parent="Money" instance=ExtResource( 3 )]
+[node name="Area52" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area53" parent="Money" instance=ExtResource( 3 )]
+[node name="Area53" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area54" parent="Money" instance=ExtResource( 3 )]
+[node name="Area54" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area55" parent="Money" instance=ExtResource( 3 )]
+[node name="Area55" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area56" parent="Money" instance=ExtResource( 3 )]
+[node name="Area56" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area57" parent="Money" instance=ExtResource( 3 )]
+[node name="Area57" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area58" parent="Money" instance=ExtResource( 3 )]
+[node name="Area58" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area59" parent="Money" instance=ExtResource( 3 )]
+[node name="Area59" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area60" parent="Money" instance=ExtResource( 3 )]
+[node name="Area60" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area61" parent="Money" instance=ExtResource( 3 )]
+[node name="Area61" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area62" parent="Money" instance=ExtResource( 3 )]
+[node name="Area62" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area63" parent="Money" instance=ExtResource( 3 )]
+[node name="Area63" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area64" parent="Money" instance=ExtResource( 3 )]
+[node name="Area64" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area65" parent="Money" instance=ExtResource( 3 )]
+[node name="Area65" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area66" parent="Money" instance=ExtResource( 3 )]
+[node name="Area66" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area67" parent="Money" instance=ExtResource( 3 )]
+[node name="Area67" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area68" parent="Money" instance=ExtResource( 3 )]
+[node name="Area68" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area69" parent="Money" instance=ExtResource( 3 )]
+[node name="Area69" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area70" parent="Money" instance=ExtResource( 3 )]
+[node name="Area70" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area71" parent="Money" instance=ExtResource( 3 )]
+[node name="Area71" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area72" parent="Money" instance=ExtResource( 3 )]
+[node name="Area72" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area73" parent="Money" instance=ExtResource( 3 )]
+[node name="Area73" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area74" parent="Money" instance=ExtResource( 3 )]
+[node name="Area74" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area75" parent="Money" instance=ExtResource( 3 )]
+[node name="Area75" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area76" parent="Money" instance=ExtResource( 3 )]
+[node name="Area76" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area77" parent="Money" instance=ExtResource( 3 )]
+[node name="Area77" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area78" parent="Money" instance=ExtResource( 3 )]
+[node name="Area78" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area79" parent="Money" instance=ExtResource( 3 )]
+[node name="Area79" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area80" parent="Money" instance=ExtResource( 3 )]
+[node name="Area80" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area81" parent="Money" instance=ExtResource( 3 )]
+[node name="Area81" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area82" parent="Money" instance=ExtResource( 3 )]
+[node name="Area82" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area83" parent="Money" instance=ExtResource( 3 )]
+[node name="Area83" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area84" parent="Money" instance=ExtResource( 3 )]
+[node name="Area84" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area85" parent="Money" instance=ExtResource( 3 )]
+[node name="Area85" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area86" parent="Money" instance=ExtResource( 3 )]
+[node name="Area86" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area87" parent="Money" instance=ExtResource( 3 )]
+[node name="Area87" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area88" parent="Money" instance=ExtResource( 3 )]
+[node name="Area88" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area89" parent="Money" instance=ExtResource( 3 )]
+[node name="Area89" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area90" parent="Money" instance=ExtResource( 3 )]
+[node name="Area90" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area91" parent="Money" instance=ExtResource( 3 )]
+[node name="Area91" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area92" parent="Money" instance=ExtResource( 3 )]
+[node name="Area92" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area93" parent="Money" instance=ExtResource( 3 )]
+[node name="Area93" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area94" parent="Money" instance=ExtResource( 3 )]
+[node name="Area94" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area95" parent="Money" instance=ExtResource( 3 )]
+[node name="Area95" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area96" parent="Money" instance=ExtResource( 3 )]
+[node name="Area96" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area97" parent="Money" instance=ExtResource( 3 )]
+[node name="Area97" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area98" parent="Money" instance=ExtResource( 3 )]
+[node name="Area98" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area99" parent="Money" instance=ExtResource( 3 )]
+[node name="Area99" parent="Pickup" instance=ExtResource( 3 )]
 
-[node name="Area100" parent="Money" instance=ExtResource( 3 )]
-
-[node name="Ammo" type="Node" parent="."]
+[node name="Area100" parent="Pickup" instance=ExtResource( 3 )]
 
 [node name="Sparks" type="Node" parent="."]
-script = ExtResource( 2 )
 
-[node name="GPU" type="Node" parent="Sparks"]
+[node name="Particles" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles2" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles2" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles3" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles3" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles4" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles4" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles5" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles5" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles6" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles6" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles7" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles7" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles8" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles8" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles9" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles9" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles10" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles10" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles11" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles11" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles12" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles12" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles13" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles13" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles14" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles14" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles15" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles15" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles16" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles16" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles17" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles17" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles18" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles18" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles19" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles19" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles20" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles20" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles21" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles21" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles22" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles22" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles23" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles23" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles24" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles24" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles25" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles25" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles26" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles26" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles27" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles27" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles28" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles28" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles29" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles29" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles30" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles30" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles31" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles31" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles32" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles32" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles33" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles33" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles34" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles34" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles35" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles35" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles36" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles36" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles37" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles37" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles38" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles38" parent="Sparks/GPU" instance=ExtResource( 5 )]
+[node name="Particles39" parent="Sparks" instance=ExtResource( 5 )]
 
-[node name="Particles39" parent="Sparks/GPU" instance=ExtResource( 5 )]
-
-[node name="Particles40" parent="Sparks/GPU" instance=ExtResource( 5 )]
-
-[node name="CPU" type="Node" parent="Sparks"]
-
-[node name="CPUParticles" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles2" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles3" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles4" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles5" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles6" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles7" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles8" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles9" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles10" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles11" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles12" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles13" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles14" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles15" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles16" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles17" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles18" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles19" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles20" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles21" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles22" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles23" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles24" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles25" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles26" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles27" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles28" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles29" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles30" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles31" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles32" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles33" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles34" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles35" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles36" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles37" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles38" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles39" parent="Sparks/CPU" instance=ExtResource( 4 )]
-
-[node name="CPUParticles40" parent="Sparks/CPU" instance=ExtResource( 4 )]
+[node name="Particles40" parent="Sparks" instance=ExtResource( 5 )]
 
 [node name="CartridgeCases" type="Node" parent="."]
 

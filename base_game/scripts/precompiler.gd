@@ -10,17 +10,6 @@ var position_in_array: int = 0
 onready var mesh: MeshInstance = $Viewport/Camera/MeshInstance
 
 
-func _ready():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		$Viewport/Camera/CPUParticles.queue_free()
-	else:
-		var camera: Camera = $Viewport/Camera
-		get_node("/root/RootControl/DeletionManager").to_be_deleted.append(\
-				camera.get_node("Particles"))
-		camera.remove_child(camera.get_node("Particles"))
-		camera.get_node("CPUParticles").name = "Particles"
-
-
 func _process(_delta):
 	mesh.material_override = materials[position_in_array]
 	position_in_array += 1

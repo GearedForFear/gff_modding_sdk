@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://scripts/world/decoration_light.gd" type="Script" id=1]
 [ext_resource path="res://resources/custom/track_data/below.tres" type="Resource" id=2]
@@ -8,7 +8,6 @@
 [ext_resource path="res://scenes/world/gameplay_zones/respawn.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/world/gameplay_zones/start_spawns.tscn" type="PackedScene" id=7]
 [ext_resource path="res://scenes/particles/godrays.tscn" type="PackedScene" id=8]
-[ext_resource path="res://scenes/particles/godrays_cpu.tscn" type="PackedScene" id=9]
 [ext_resource path="res://scenes/pooling/pools.tscn" type="PackedScene" id=10]
 [ext_resource path="res://scenes/world/gameplay_zones/target_start_spawn.tscn" type="PackedScene" id=11]
 [ext_resource path="res://scenes/world/maps/iceland.tscn" type="PackedScene" id=12]
@@ -468,10 +467,6 @@ transform = Transform( 0.233293, 0, -0.972407, 0, 1, 0, 0.972407, 0, 0.233293, -
 
 [node name="Particles" parent="." instance=ExtResource( 8 )]
 transform = Transform( -0.191029, -0.545971, 0.815735, 0.973658, -3.53057e-08, 0.228011, -0.124487, 0.837805, 0.531589, -303.943, 76.5766, -910.426 )
-portal_mode = 3
-
-[node name="CPUParticles" parent="." instance=ExtResource( 9 )]
-transform = Transform( -0.191029, -0.545971, 0.815735, 0.973658, -4.256e-08, 0.228011, -0.124487, 0.837805, 0.531589, -303.943, 76.5766, -910.426 )
 portal_mode = 3
 
 [connection signal="timeout" from="GameplayManager/Timer" to="GameplayManager" method="_on_Timer_timeout"]

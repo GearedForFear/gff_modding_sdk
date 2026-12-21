@@ -2,15 +2,6 @@ class_name Overcharge
 extends Boost
 
 
-func prepare(vehicle: VehicleBody):
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_to_garbage(
-				vehicle.get_node("OverchargeCPUParticles"))
-	else:
-		DeletionManager.add_to_garbage(vehicle.get_node("OverchargeParticles"))
-		vehicle.get_node("OverchargeCPUParticles").name = "OverchargeParticles"
-
-
 func use(vehicle: VehicleBody, input: int) -> float:
 	if input == Inputs.PRESSED or input == Inputs.JUST_PRESSED:
 		vehicle.apply_heat(0.5)

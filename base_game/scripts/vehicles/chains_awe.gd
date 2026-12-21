@@ -21,13 +21,6 @@ var right_saws_active: bool = false
 var chainsaw_skin: ShaderMaterial
 
 
-func _ready():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_to_garbage($MuzzleFlash/CPUParticles)
-	else:
-		DeletionManager.add_to_garbage($MuzzleFlash/Particles)
-
-
 func _physics_process(_delta):
 	if alive:
 		if controls == null:
@@ -83,20 +76,12 @@ func saw_left(var b: bool):
 		overlapping.erase(self)
 		if overlapping.empty():
 			$LoopingAudio/CuttingAudioLeft.stream_paused = true
-			if gles3:
-				$SawSparksFrontLeft.emitting = false
-				$SawSparksBackLeft.emitting = false
-			else:
-				$SawCPUSparksFrontLeft.emitting = false
-				$SawCPUSparksBackLeft.emitting = false
+			$SawSparksFrontLeft.emitting = false
+			$SawSparksBackLeft.emitting = false
 		else:
 			$LoopingAudio/CuttingAudioLeft.stream_paused = false
-			if gles3:
-				$SawSparksFrontLeft.emitting = true
-				$SawSparksBackLeft.emitting = true
-			else:
-				$SawCPUSparksFrontLeft.emitting = true
-				$SawCPUSparksBackLeft.emitting = true
+			$SawSparksFrontLeft.emitting = true
+			$SawSparksBackLeft.emitting = true
 			apply_central_impulse(transform.basis.x * saw_push)
 			for n in overlapping:
 				if n.is_in_group("combat_vehicle"):
@@ -111,12 +96,8 @@ func saw_left(var b: bool):
 			get_node("../AnimationPlayer").play("left_saws_up")
 			left_saws_up = true
 			$LoopingAudio/CuttingAudioLeft.stream_paused = true
-			if gles3:
-				$SawSparksFrontLeft.emitting = false
-				$SawSparksBackLeft.emitting = false
-			else:
-				$SawCPUSparksFrontLeft.emitting = false
-				$SawCPUSparksBackLeft.emitting = false
+			$SawSparksFrontLeft.emitting = false
+			$SawSparksBackLeft.emitting = false
 
 
 func saw_right(var b: bool):
@@ -131,20 +112,12 @@ func saw_right(var b: bool):
 		overlapping.erase(self)
 		if overlapping.empty():
 			$LoopingAudio/CuttingAudioRight.stream_paused = true
-			if gles3:
-				$SawSparksFrontRight.emitting = false
-				$SawSparksBackRight.emitting = false
-			else:
-				$SawCPUSparksFrontRight.emitting = false
-				$SawCPUSparksBackRight.emitting = false
+			$SawSparksFrontRight.emitting = false
+			$SawSparksBackRight.emitting = false
 		else:
 			$LoopingAudio/CuttingAudioRight.stream_paused = false
-			if gles3:
-				$SawSparksFrontRight.emitting = true
-				$SawSparksBackRight.emitting = true
-			else:
-				$SawCPUSparksFrontRight.emitting = true
-				$SawCPUSparksBackRight.emitting = true
+			$SawSparksFrontRight.emitting = true
+			$SawSparksBackRight.emitting = true
 			apply_central_impulse(transform.basis.x * -saw_push)
 			for n in overlapping:
 				if n.is_in_group("combat_vehicle"):
@@ -159,12 +132,8 @@ func saw_right(var b: bool):
 			get_node("../AnimationPlayer2").play("right_saws_up")
 			right_saws_up = true
 			$LoopingAudio/CuttingAudioRight.stream_paused = true
-			if gles3:
-				$SawSparksFrontRight.emitting = false
-				$SawSparksBackRight.emitting = false
-			else:
-				$SawCPUSparksFrontRight.emitting = false
-				$SawCPUSparksBackRight.emitting = false
+			$SawSparksFrontRight.emitting = false
+			$SawSparksBackRight.emitting = false
 
 
 func set_skin(skin_number: int):

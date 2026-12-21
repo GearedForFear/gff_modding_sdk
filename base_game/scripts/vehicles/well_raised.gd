@@ -28,21 +28,6 @@ var next_out_middle: int = cartridge_out.NONE
 var next_out_sides: int = cartridge_out.NONE
 
 
-func _ready():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_array_to_garbage([$MGLeft/MuzzleFlash/CPUParticles,
-				$MGMiddle/MuzzleFlash/CPUParticles,
-				$MGRight/MuzzleFlash/CPUParticles,
-				$ShotgunFlashLeft/CPUParticles, $ShotgunFlashLeft/CPUParticles2,
-				$ShotgunFlashRight/CPUParticles,
-				$ShotgunFlashRight/CPUParticles2])
-	else:
-		DeletionManager.add_array_to_garbage([$MGLeft/MuzzleFlash/Particles,
-				$MGMiddle/MuzzleFlash/Particles, $MGRight/MuzzleFlash/Particles,
-				$ShotgunFlashLeft/Particles, $ShotgunFlashLeft/Particles2,
-				$ShotgunFlashRight/Particles, $ShotgunFlashRight/Particles2])
-
-
 func _physics_process(_delta):
 	match next_out_middle:
 		cartridge_out.LINK:

@@ -19,17 +19,6 @@ var sniper_case_out: bool = false
 var next_out: int = cartridge_out.NONE
 
 
-func _ready():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_array_to_garbage([$SniperFlash/CPUParticles,
-				$MachineGunFlash/CPUParticles])
-	else:
-		DeletionManager.add_array_to_garbage([$SniperFlash/Particles,
-				$MachineGunFlash/Particles])
-	
-	$BoostSwitch.second_boost.prepare(self)
-
-
 func _physics_process(_delta):
 	if sniper_case_out:
 		var new_case: RigidBody = pools.get_cartridge_case()

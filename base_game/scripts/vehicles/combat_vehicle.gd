@@ -34,7 +34,6 @@ var light_shield_remaining: int = 0
 
 onready var health: float = body_values.base_health
 onready var boost: Boost = body_values.boost
-onready var gles3: bool = OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3
 
 
 func _enter_tree():
@@ -69,27 +68,8 @@ func _enter_tree():
 					track.get_node("StartSpawns").rotation.y)
 			rotation = track.get_node("StartSpawns").rotation
 			gameplay_manager.pursuers.append(self)
-			
-			if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-				DeletionManager.add_to_garbage($ExplosionCPUParticles)
-				DeletionManager.add_to_garbage($DeathCPUParticles)
-				DeletionManager.add_to_garbage($DriftCPUParticles)
-				DeletionManager.add_to_garbage($AcidCPUParticles)
-			else:
-				DeletionManager.add_to_garbage($ExplosionParticles)
-				DeletionManager.add_to_garbage($DeathParticles)
-				DeletionManager.add_to_garbage($DriftParticles)
-				DeletionManager.add_to_garbage($AcidParticles)
-				$ExplosionCPUParticles.name = "ExplosionParticles"
-				$DeathCPUParticles.name = "DeathParticles"
-				$DriftCPUParticles.name = "DriftParticles"
-				$AcidCPUParticles.name = "AcidParticles"
 		
 		reset_physics_interpolation()
-
-
-func _ready():
-	boost.prepare(self)
 
 
 func _physics_process(_delta):

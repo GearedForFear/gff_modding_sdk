@@ -1,13 +1,10 @@
-[gd_scene load_steps=36 format=2]
+[gd_scene load_steps=30 format=2]
 
 [ext_resource path="res://scripts/vehicles/metal_undertow.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/nitro_flame.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/cameras_&_ui/cameras_&_huds/follow_camera.tscn" type="PackedScene" id=3]
-[ext_resource path="res://scenes/particles/nitro_flame_cpu.tscn" type="PackedScene" id=4]
-[ext_resource path="res://scenes/particles/death_smoke_cpu.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/particles/death_smoke.tscn" type="PackedScene" id=6]
 [ext_resource path="res://resources/materials/vehicles/exteriors/metal_undertow.material" type="Material" id=7]
-[ext_resource path="res://scenes/particles/drift_smoke_cpu.tscn" type="PackedScene" id=8]
 [ext_resource path="res://resources/sounds/destruction/explosion_large_06.wav" type="AudioStream" id=9]
 [ext_resource path="res://scenes/particles/drift_smoke.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/sounds/vehicles/gas_leak_01_loop.wav" type="AudioStream" id=11]
@@ -21,11 +18,8 @@
 [ext_resource path="res://resources/meshes/vehicles/metal_undertow.tres" type="ArrayMesh" id=19]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=20]
 [ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=21]
-[ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=23]
 [ext_resource path="res://scenes/particles/pull.tscn" type="PackedScene" id=24]
-[ext_resource path="res://scenes/particles/pull_cpu.tscn" type="PackedScene" id=25]
 [ext_resource path="res://resources/sounds/vehicles/sci-fi_deep_electric_hum_loop_01.wav" type="AudioStream" id=26]
-[ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=27]
 [ext_resource path="res://scenes/gadgets/shield.tscn" type="PackedScene" id=28]
 [ext_resource path="res://resources/animations/vehicles/death.anim" type="Animation" id=29]
 [ext_resource path="res://resources/animations/vehicles/RESET.anim" type="Animation" id=30]
@@ -181,19 +175,10 @@ projectile_values = ExtResource( 33 )
 [node name="PullParticles" parent="Body" instance=ExtResource( 24 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.448, 0 )
 
-[node name="PullCPUParticles" parent="Body" instance=ExtResource( 25 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.448, 0 )
-
 [node name="ExplosionParticles" parent="Body" instance=ExtResource( 14 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
 
-[node name="ExplosionCPUParticles" parent="Body" instance=ExtResource( 27 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
-
 [node name="DeathParticles" parent="Body" instance=ExtResource( 6 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86689, 1.58121 )
-
-[node name="DeathCPUParticles" parent="Body" instance=ExtResource( 5 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86689, 1.58121 )
 
 [node name="DriftParticles" type="Spatial" parent="Body"]
@@ -204,14 +189,6 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.877, 0.161, -1.375 )
 [node name="Right" parent="Body/DriftParticles" instance=ExtResource( 10 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.877, 0.161, -1.375 )
 
-[node name="DriftCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/DriftCPUParticles" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.877, 0.161, -1.375 )
-
-[node name="Right" parent="Body/DriftCPUParticles" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.877, 0.161, -1.375 )
-
 [node name="NitroParticles" type="Spatial" parent="Body"]
 
 [node name="Left" parent="Body/NitroParticles" instance=ExtResource( 2 )]
@@ -220,23 +197,10 @@ transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.68537
 [node name="Right" parent="Body/NitroParticles" instance=ExtResource( 2 )]
 transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.685, 0.374, -2.675 )
 
-[node name="NitroCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/NitroCPUParticles" instance=ExtResource( 4 )]
-transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.685, 0.374, -2.675 )
-
-[node name="Right" parent="Body/NitroCPUParticles" instance=ExtResource( 4 )]
-transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.685, 0.374, -2.675 )
-
 [node name="AcidParticles" type="Spatial" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.899393, 0 )
 
 [node name="Particles" parent="Body/AcidParticles" instance=ExtResource( 20 )]
-
-[node name="AcidCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.899393, 0 )
-
-[node name="CPUParticles" parent="Body/AcidCPUParticles" instance=ExtResource( 23 )]
 
 [node name="DeathAudio" type="AudioStreamPlayer3D" parent="Body"]
 stream = ExtResource( 9 )

@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=2]
+[gd_scene load_steps=30 format=2]
 
 [ext_resource path="res://resources/materials/cameras_&_ui/heart.material" type="Material" id=1]
 [ext_resource path="res://resources/theme/big_label_white.theme" type="Theme" id=2]
@@ -14,7 +14,6 @@
 [ext_resource path="res://scenes/particles/heart_flame.tscn" type="PackedScene" id=12]
 [ext_resource path="res://scripts/cameras_&_ui/round_timer.gd" type="Script" id=13]
 [ext_resource path="res://scripts/cameras_&_ui/pause_box.gd" type="Script" id=14]
-[ext_resource path="res://scenes/particles/heart_flame_cpu.tscn" type="PackedScene" id=15]
 [ext_resource path="res://scripts/cameras_&_ui/rear_viewport.gd" type="Script" id=16]
 [ext_resource path="res://scripts/cameras_&_ui/pause_background.gd" type="Script" id=17]
 [ext_resource path="res://scripts/cameras_&_ui/scoreboard.gd" type="Script" id=18]
@@ -193,7 +192,6 @@ script = ExtResource( 4 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
-base_font_size = 40.0
 
 [node name="RearMirror" type="ViewportContainer" parent="Camera/AspectRatioContainer/Control"]
 anchor_left = 0.65
@@ -308,9 +306,6 @@ light_color = Color( 1, 0.376471, 0, 1 )
 light_energy = 3.0
 
 [node name="Particles" parent="Camera/AspectRatioContainer/Control/Resources/ViewportContainer/Viewport/Camera" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.21, -1.578 )
-
-[node name="CPUParticles" parent="Camera/AspectRatioContainer/Control/Resources/ViewportContainer/Viewport/Camera" instance=ExtResource( 15 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.21, -1.578 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Camera/AspectRatioContainer/Control/Resources/ViewportContainer/Viewport/Camera"]

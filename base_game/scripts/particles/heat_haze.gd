@@ -2,10 +2,6 @@ extends Node
 
 
 func _ready():
-	if OS.get_current_video_driver() != OS.VIDEO_DRIVER_GLES3:
-		for n in get_children():
-			DeletionManager.add_to_garbage(n)
-	
 	var timer: Timer
 	if name.begins_with("Reverse"):
 		timer = get_node("../ReverseHazeTimer")

@@ -5,16 +5,6 @@ var target: Vector3
 var movement_type: int
 
 
-func _ready():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_to_garbage($CPUParticles)
-		remove_child($CPUParticles)
-	else:
-		DeletionManager.add_to_garbage($Particles)
-		remove_child($Particles)
-		$CPUParticles.name = "Particles"
-
-
 func _physics_process(_delta):
 	translation -= transform.basis.z * speed
 	global_transform = global_transform.interpolate_with(\

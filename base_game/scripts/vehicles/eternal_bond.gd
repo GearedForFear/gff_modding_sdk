@@ -45,17 +45,6 @@ func _ready():
 				.connect_to_vehicle(front_half.get_child(0))
 		$CameraBase/Camera/AspectRatioContainer/Control/Resources/HealthBarBottom\
 				.connect_to_vehicle(back_half.get_child(0))
-	
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_array_to_garbage([$MuzzleFlashMG/CPULeft,
-				$MuzzleFlashMG/CPURight, $MuzzleFlashLeft/CPUFront,
-				$MuzzleFlashLeft/CPUBack, $MuzzleFlashRight/CPUFront,
-				$MuzzleFlashRight/CPUBack])
-	else:
-		DeletionManager.add_array_to_garbage([$MuzzleFlashMG/Left,
-				$MuzzleFlashMG/Right, $MuzzleFlashLeft/Front,
-				$MuzzleFlashLeft/Back, $MuzzleFlashRight/Front,
-				$MuzzleFlashRight/Back])
 
 
 func _physics_process(_delta):
@@ -269,12 +258,6 @@ func split(var b: bool):
 		acid_cause = body.acid_cause
 		body.acid_duration = 0
 		body.acid_cause = null
-		if gles3:
-			body.get_node("DeathParticles").restart()
-			body.get_node("DeathParticles").emitting = false
-		else:
-			body.get_node("DeathCPUParticles").restart()
-			body.get_node("DeathCPUParticles").emitting = false
 
 		if not body.master_body:
 			body = back_half.get_child(0)
@@ -307,12 +290,6 @@ func split(var b: bool):
 			acid_cause = body.acid_cause
 		body.acid_duration = 0
 		body.acid_cause = null
-		if gles3:
-			body.get_node("DeathParticles").restart()
-			body.get_node("DeathParticles").emitting = false
-		else:
-			body.get_node("DeathCPUParticles").restart()
-			body.get_node("DeathCPUParticles").emitting = false
 		
 		health = clamp(front_half.get_child(0).health, 0, 1000) \
 				+ clamp(body.health, 0, 1000) 

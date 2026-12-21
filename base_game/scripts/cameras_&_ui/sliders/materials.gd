@@ -18,9 +18,6 @@ func update_label():
 			label.text += tr("LOW")
 		2.0:
 			label.text += tr("DEFAULT")
-	
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES2:
-		label.text += " (" + tr("GL2_VERSION") + ")"
 
 
 func _on_MaterialsSlider_focus_entered():

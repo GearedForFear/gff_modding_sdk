@@ -37,11 +37,6 @@ const IcelandScriptNoTexture: Shader = \
 const USAScriptNoTexture: Shader = \
 		preload("res://shaders/world/maps/usa_no_texture.gdshader")
 
-const IcelandScriptGLES2NoTexture: Shader = \
-		preload("res://shaders/world/maps/iceland_gles2_no_texture.gdshader")
-const USAScriptGLES2NoTexture: Shader = \
-		preload("res://shaders/world/maps/usa_gles2_no_texture.gdshader")
-
 const RockUSAColor: Color = Color("bb885f")
 const TornadoUSAColor: Color = Color("cc9a76")
 
@@ -75,12 +70,8 @@ func update_settings():
 			tornado_material.shader = ColorNoSpecularNoCull
 			tornado_material.set_shader_param("albedo", TornadoUSAColor)
 			
-			if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-				iceland_material.shader = IcelandScriptNoTexture
-				usa_material.shader = USAScriptNoTexture
-			else:
-				iceland_material.shader = IcelandScriptGLES2NoTexture
-				usa_material.shader = USAScriptGLES2NoTexture
+			iceland_material.shader = IcelandScriptNoTexture
+			usa_material.shader = USAScriptNoTexture
 		1:
 			enable_textures()
 			

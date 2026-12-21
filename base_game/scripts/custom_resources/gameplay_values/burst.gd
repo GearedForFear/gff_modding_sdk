@@ -5,14 +5,6 @@ extends Boost
 enum MovementLocks {UNLOCKED, FORWARDS_ONLY, REVERSE_ONLY}
 
 
-func prepare(vehicle: VehicleBody):
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_to_garbage(vehicle.get_node("BurstCPUParticles"))
-	else:
-		DeletionManager.add_to_garbage(vehicle.get_node("BurstParticles"))
-		vehicle.get_node("BurstCPUParticles").name = "BurstParticles"
-
-
 func use(vehicle: VehicleBody, input: int) -> float:
 	if input == Inputs.JUST_PRESSED:
 		vehicle.xp += 600

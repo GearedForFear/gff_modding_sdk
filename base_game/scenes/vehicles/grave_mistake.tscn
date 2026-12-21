@@ -1,30 +1,24 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=26 format=2]
 
 [ext_resource path="res://scripts/vehicles/grave_mistake.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/nitro_flame.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/cameras_&_ui/cameras_&_huds/follow_camera.tscn" type="PackedScene" id=3]
-[ext_resource path="res://scenes/particles/nitro_flame_cpu.tscn" type="PackedScene" id=4]
-[ext_resource path="res://scenes/particles/death_smoke_cpu.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/particles/death_smoke.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/particles/muzzle_flash.tscn" type="PackedScene" id=7]
-[ext_resource path="res://scenes/particles/drift_smoke_cpu.tscn" type="PackedScene" id=8]
 [ext_resource path="res://resources/sounds/destruction/explosion_large_06.wav" type="AudioStream" id=9]
 [ext_resource path="res://scenes/particles/drift_smoke.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/sounds/vehicles/gas_leak_01_loop.wav" type="AudioStream" id=11]
 [ext_resource path="res://resources/sounds/vehicles/tyre_skid_loop_01.wav" type="AudioStream" id=12]
 [ext_resource path="res://resources/sounds/vehicles/engine_generator_loop_01.wav" type="AudioStream" id=13]
 [ext_resource path="res://scenes/particles/death_explosion.tscn" type="PackedScene" id=14]
-[ext_resource path="res://scenes/particles/muzzle_flash_cpu.tscn" type="PackedScene" id=15]
 [ext_resource path="res://scripts/vehicles/wheel_mesh.gd" type="Script" id=16]
 [ext_resource path="res://resources/materials/vehicles/exteriors/grave_mistake.material" type="Material" id=17]
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=18]
 [ext_resource path="res://resources/meshes/vehicles/grave_mistake.tres" type="ArrayMesh" id=19]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=20]
 [ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=21]
-[ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=23]
 [ext_resource path="res://resources/meshes/vehicles/wheel_monster.tres" type="ArrayMesh" id=24]
 [ext_resource path="res://resources/materials/vehicles/wheels_default/grave_mistake.material" type="Material" id=25]
-[ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=26]
 [ext_resource path="res://resources/animations/vehicles/death.anim" type="Animation" id=27]
 [ext_resource path="res://scenes/gadgets/shield.tscn" type="PackedScene" id=28]
 [ext_resource path="res://resources/animations/vehicles/RESET.anim" type="Animation" id=29]
@@ -153,9 +147,6 @@ collision_mask = 3
 [node name="Particles" parent="Body/ShotPositionFront/MuzzleFlash" instance=ExtResource( 7 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.185125 )
 
-[node name="CPUParticles" parent="Body/ShotPositionFront/MuzzleFlash" instance=ExtResource( 15 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.185125 )
-
 [node name="CartridgeExit" type="Position3D" parent="Body/ShotPositionFront"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.996044, -0.0503794, -2.13559 )
 
@@ -168,9 +159,6 @@ collision_mask = 3
 [node name="MuzzleFlash" type="Spatial" parent="Body/ShotPositionBack"]
 
 [node name="Particles" parent="Body/ShotPositionBack/MuzzleFlash" instance=ExtResource( 7 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24173e-08, 0, 0.142037 )
-
-[node name="CPUParticles" parent="Body/ShotPositionBack/MuzzleFlash" instance=ExtResource( 15 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.24173e-08, 0, 0.142037 )
 
 [node name="CartridgeExit" type="Position3D" parent="Body/ShotPositionBack"]
@@ -186,13 +174,7 @@ height = 3.2
 [node name="ExplosionParticles" parent="Body" instance=ExtResource( 14 )]
 transform = Transform( 1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 1.49544, 0 )
 
-[node name="ExplosionCPUParticles" parent="Body" instance=ExtResource( 26 )]
-transform = Transform( 1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 1.49544, 0 )
-
 [node name="DeathParticles" parent="Body" instance=ExtResource( 6 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86689, 1.58121 )
-
-[node name="DeathCPUParticles" parent="Body" instance=ExtResource( 5 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86689, 1.58121 )
 
 [node name="DriftParticles" type="Spatial" parent="Body"]
@@ -203,14 +185,6 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.17, 0.161, -1.375 )
 [node name="Right" parent="Body/DriftParticles" instance=ExtResource( 10 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.17, 0.161, -1.375 )
 
-[node name="DriftCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/DriftCPUParticles" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.17, 0.161, -1.375 )
-
-[node name="Right" parent="Body/DriftCPUParticles" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.17, 0.161, -1.375 )
-
 [node name="NitroParticles" type="Spatial" parent="Body"]
 
 [node name="Left" parent="Body/NitroParticles" instance=ExtResource( 2 )]
@@ -219,23 +193,10 @@ transform = Transform( -0.972857, 0.157288, 0.169736, 0.13221, 0.979783, -0.1501
 [node name="Right" parent="Body/NitroParticles" instance=ExtResource( 2 )]
 transform = Transform( -0.972857, -0.157288, -0.169736, -0.132211, 0.979783, -0.15015, 0.189922, -0.123634, -0.973984, -0.195, 1.50093, -2.50406 )
 
-[node name="NitroCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/NitroCPUParticles" instance=ExtResource( 4 )]
-transform = Transform( -0.972857, 0.157288, 0.169736, 0.13221, 0.979783, -0.15015, -0.189922, -0.123634, -0.973984, 0.194794, 1.50132, -2.50406 )
-
-[node name="Right" parent="Body/NitroCPUParticles" instance=ExtResource( 4 )]
-transform = Transform( -0.972857, -0.157288, -0.169736, -0.132211, 0.979783, -0.15015, 0.189922, -0.123634, -0.973984, -0.195, 1.50093, -2.50406 )
-
 [node name="AcidParticles" type="Spatial" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.00895, -0.176277 )
 
 [node name="Particles" parent="Body/AcidParticles" instance=ExtResource( 20 )]
-
-[node name="AcidCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.00895, -0.176277 )
-
-[node name="CPUParticles" parent="Body/AcidCPUParticles" instance=ExtResource( 23 )]
 
 [node name="DeathAudio" type="AudioStreamPlayer3D" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.51649, 0 )

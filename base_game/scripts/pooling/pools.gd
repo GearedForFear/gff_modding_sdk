@@ -38,11 +38,7 @@ func _ready():
 	
 	pickup = load("res://scenes/collectibles/pickup.tscn")
 	explosion = load("res://scenes/destruction/explosion.tscn")
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		sparks = load("res://scenes/particles/sparks.tscn")
-		SPARKS_AVAILABLE.append_array($Sparks.get_children())
-	else:
-		sparks = load("res://scenes/particles/sparks.tscn")
+	sparks = load("res://scenes/particles/sparks.tscn")
 	bullet = load("res://scenes/weapon_components/bullet.tscn")
 	missile = load("res://scenes/weapon_components/missile.tscn")
 	grenade = load("res://scenes/weapon_components/grenade.tscn")
@@ -55,8 +51,9 @@ func _ready():
 	straight_missile_script = load(
 			"res://scripts/weapon_compontents/straight_missile.gd")
 	
-	PICKUPS_AVAILABLE.append_array($Money.get_children())
+	PICKUPS_AVAILABLE.append_array($Pickup.get_children())
 	EXPLOSIONS_AVAILABLE.append_array($Explosions.get_children())
+	SPARKS_AVAILABLE.append_array($Sparks.get_children())
 	BULLETS_AVAILABLE.append_array($Bullets.get_children())
 	MISSILES_AVAILABLE.append_array($Missiles.get_children())
 	GRENADES_AVAILABLE.append_array($Grenades.get_children())

@@ -15,16 +15,6 @@ var next_out_front: int = cartridge_out.NONE
 var next_out_back: int = cartridge_out.NONE
 
 
-func _ready():
-	if OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES3:
-		DeletionManager.add_to_garbage(
-					$ShotPositionFront/MuzzleFlash/CPUParticles)
-		DeletionManager.add_to_garbage($ShotPositionBack/MuzzleFlash/CPUParticles)
-	else:
-		DeletionManager.add_to_garbage($ShotPositionFront/MuzzleFlash/Particles)
-		DeletionManager.add_to_garbage($ShotPositionBack/MuzzleFlash/Particles)
-
-
 func _physics_process(_delta):
 	match next_out_front:
 		cartridge_out.LINK:

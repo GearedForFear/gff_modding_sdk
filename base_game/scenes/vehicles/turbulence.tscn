@@ -1,13 +1,10 @@
-[gd_scene load_steps=45 format=2]
+[gd_scene load_steps=40 format=2]
 
 [ext_resource path="res://scripts/vehicles/turbulence.gd" type="Script" id=1]
-[ext_resource path="res://scenes/particles/death_smoke_cpu.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/cameras_&_ui/cameras_&_huds/follow_camera.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scenes/particles/rocket_flame.tscn" type="PackedScene" id=4]
 [ext_resource path="res://scenes/particles/death_smoke.tscn" type="PackedScene" id=5]
 [ext_resource path="res://resources/meshes/vehicles/turbulence_wing_big.tres" type="ArrayMesh" id=6]
-[ext_resource path="res://scenes/particles/rocket_flame_cpu.tscn" type="PackedScene" id=7]
-[ext_resource path="res://scenes/particles/drift_smoke_cpu.tscn" type="PackedScene" id=8]
 [ext_resource path="res://resources/meshes/vehicles/turbulence_wing_small.tres" type="ArrayMesh" id=9]
 [ext_resource path="res://scenes/particles/drift_smoke.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/materials/vehicles/wheels_default/turbulence.material" type="Material" id=11]
@@ -26,8 +23,6 @@
 [ext_resource path="res://scripts/world/shadow_setter.gd" type="Script" id=24]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=25]
 [ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=26]
-[ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=28]
-[ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=29]
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=30]
 [ext_resource path="res://resources/materials/vehicles/simple_part/white.material" type="Material" id=31]
 [ext_resource path="res://resources/animations/vehicles/turbulence/death.anim" type="Animation" id=32]
@@ -219,13 +214,7 @@ transform = Transform( 2.247, 0, 0, 0, 1.668, 0, 0, 0, 3.519, 0, 0.49271, 0.0094
 [node name="ExplosionParticles" parent="Body" instance=ExtResource( 14 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
 
-[node name="ExplosionCPUParticles" parent="Body" instance=ExtResource( 29 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
-
 [node name="DeathParticles" parent="Body" instance=ExtResource( 5 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761875, 1.56746 )
-
-[node name="DeathCPUParticles" parent="Body" instance=ExtResource( 2 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761875, 1.56746 )
 
 [node name="DriftParticles" type="Spatial" parent="Body"]
@@ -234,14 +223,6 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.761875, 1.56746 )
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.001, 0.16, -1.698 )
 
 [node name="Right" parent="Body/DriftParticles" instance=ExtResource( 10 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.001, 0.16, -1.698 )
-
-[node name="DriftCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/DriftCPUParticles" instance=ExtResource( 8 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.001, 0.16, -1.698 )
-
-[node name="Right" parent="Body/DriftCPUParticles" instance=ExtResource( 8 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.001, 0.16, -1.698 )
 
 [node name="RocketParticles" type="Spatial" parent="Body"]
@@ -258,20 +239,6 @@ transform = Transform( -0.4, 0, -1.50996e-07, 0, 0.4, 0, 6.03983e-08, 0, -1, -0.
 [node name="Right" parent="Body/RocketParticles" instance=ExtResource( 4 )]
 transform = Transform( -0.4, 0, -1.50996e-07, 0, 0.4, 0, 6.03983e-08, 0, -1, -0.474, 0.691, -2.628 )
 
-[node name="RocketCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/RocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( -0.4, 0, -1.50996e-07, 0, 0.4, 0, 6.03983e-08, 0, -1, 0.473691, 0.690619, -2.628 )
-
-[node name="MiddleLeft" parent="Body/RocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( -0.4, 0, -1.50996e-07, 0, 0.4, 0, 6.03983e-08, 0, -1, 0.245, 0.689, -2.628 )
-
-[node name="MiddleRight" parent="Body/RocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( -0.4, 0, -1.50996e-07, 0, 0.4, 0, 6.03983e-08, 0, -1, -0.245, 0.689, -2.628 )
-
-[node name="Right" parent="Body/RocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( -0.4, 0, -1.50996e-07, 0, 0.4, 0, 6.03983e-08, 0, -1, -0.474, 0.691, -2.628 )
-
 [node name="ReverseRocketParticles" type="Spatial" parent="Body"]
 
 [node name="Left" parent="Body/ReverseRocketParticles" instance=ExtResource( 4 )]
@@ -284,20 +251,6 @@ transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, 0.519528, 0.222502, 2.74
 transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, -0.52, 0.222303, 2.74563 )
 
 [node name="Right" parent="Body/ReverseRocketParticles" instance=ExtResource( 4 )]
-transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, -0.727, 0.222303, 2.74563 )
-
-[node name="ReverseRocketCPUParticles" type="Spatial" parent="Body"]
-
-[node name="Left" parent="Body/ReverseRocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, 0.727101, 0.222303, 2.74563 )
-
-[node name="MiddleLeft" parent="Body/ReverseRocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, 0.520003, 0.222303, 2.74563 )
-
-[node name="MiddleRight" parent="Body/ReverseRocketCPUParticles" instance=ExtResource( 7 )]
-transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, -0.52, 0.222303, 2.74563 )
-
-[node name="Right" parent="Body/ReverseRocketCPUParticles" instance=ExtResource( 7 )]
 transform = Transform( 0.25, 0, 0, 0, 0.25, 0, 0, 0, 1, -0.727, 0.222303, 2.74563 )
 
 [node name="HazeParticles" type="Spatial" parent="Body"]
@@ -324,11 +277,6 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.629, 0, 0 )
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.706711, 0 )
 
 [node name="Particles" parent="Body/AcidParticles" instance=ExtResource( 25 )]
-
-[node name="AcidCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.706711, 0 )
-
-[node name="CPUParticles" parent="Body/AcidCPUParticles" instance=ExtResource( 28 )]
 
 [node name="WingsOutAudio" type="AudioStreamPlayer3D" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.397771, -1.03466 )

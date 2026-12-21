@@ -1,8 +1,7 @@
-[gd_scene load_steps=34 format=2]
+[gd_scene load_steps=28 format=2]
 
 [ext_resource path="res://scripts/vehicles/eternal_bond_front.gd" type="Script" id=1]
 [ext_resource path="res://scenes/particles/muzzle_flash.tscn" type="PackedScene" id=2]
-[ext_resource path="res://scenes/particles/death_smoke_cpu.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scenes/particles/drift_smoke.tscn" type="PackedScene" id=4]
 [ext_resource path="res://resources/sounds/vehicles/sci-fi_vehicle_spaceship_jet_engine_loop3.wav" type="AudioStream" id=5]
 [ext_resource path="res://resources/materials/vehicles/exteriors/eternal_bond.material" type="Material" id=6]
@@ -10,8 +9,6 @@
 [ext_resource path="res://resources/sounds/destruction/explosion_large_06.wav" type="AudioStream" id=8]
 [ext_resource path="res://resources/meshes/vehicles/wheel_1.tres" type="ArrayMesh" id=9]
 [ext_resource path="res://resources/meshes/vehicles/eternal_bond_front.tres" type="ArrayMesh" id=10]
-[ext_resource path="res://scenes/particles/drift_smoke_cpu.tscn" type="PackedScene" id=11]
-[ext_resource path="res://scenes/particles/muzzle_flash_cpu.tscn" type="PackedScene" id=12]
 [ext_resource path="res://scenes/particles/death_smoke.tscn" type="PackedScene" id=13]
 [ext_resource path="res://resources/sounds/vehicles/tyre_skid_loop_01.wav" type="AudioStream" id=14]
 [ext_resource path="res://resources/sounds/vehicles/engine_generator_loop_02.wav" type="AudioStream" id=15]
@@ -20,11 +17,8 @@
 [ext_resource path="res://scripts/vehicles/body_mesh.gd" type="Script" id=18]
 [ext_resource path="res://scenes/particles/acid.tscn" type="PackedScene" id=19]
 [ext_resource path="res://scenes/particles/rocket_flame.tscn" type="PackedScene" id=20]
-[ext_resource path="res://scenes/particles/rocket_flame_cpu.tscn" type="PackedScene" id=21]
 [ext_resource path="res://scenes/particles/death_explosion.tscn" type="PackedScene" id=22]
 [ext_resource path="res://scenes/cameras_&_ui/score_label_3d.tscn" type="PackedScene" id=23]
-[ext_resource path="res://scenes/particles/acid_cpu.tscn" type="PackedScene" id=25]
-[ext_resource path="res://scenes/particles/death_explosion_cpu.tscn" type="PackedScene" id=26]
 [ext_resource path="res://scenes/gadgets/shield.tscn" type="PackedScene" id=27]
 [ext_resource path="res://resources/animations/vehicles/death.anim" type="Animation" id=28]
 [ext_resource path="res://resources/animations/vehicles/RESET.anim" type="Animation" id=29]
@@ -169,13 +163,7 @@ transform = Transform( 2.122, 0, 0, 0, 1.35, 0, 0, 0, 3.447, 0, 0.577, -0.165999
 [node name="ExplosionParticles" parent="Body" instance=ExtResource( 22 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
 
-[node name="ExplosionCPUParticles" parent="Body" instance=ExtResource( 26 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76547, 0 )
-
 [node name="DeathParticles" parent="Body" instance=ExtResource( 13 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.826326, 1.528 )
-
-[node name="DeathCPUParticles" parent="Body" instance=ExtResource( 3 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.826326, 1.528 )
 
 [node name="MuzzleFlashMG" type="Spatial" parent="Body"]
@@ -186,12 +174,6 @@ transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.499, 0.202011, 2.498 )
 [node name="Right" parent="Body/MuzzleFlashMG" instance=ExtResource( 2 )]
 transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.499, 0.202011, 2.498 )
 
-[node name="CPULeft" parent="Body/MuzzleFlashMG" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.499, 0.202011, 2.498 )
-
-[node name="CPURight" parent="Body/MuzzleFlashMG" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.499, 0.202011, 2.498 )
-
 [node name="MuzzleFlashLeft" type="Spatial" parent="Body"]
 
 [node name="Front" parent="Body/MuzzleFlashLeft" instance=ExtResource( 2 )]
@@ -200,12 +182,6 @@ transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.948, 0.517, 0.893 )
 [node name="Back" parent="Body/MuzzleFlashLeft" instance=ExtResource( 2 )]
 transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.948, 0.517, -0.968 )
 
-[node name="CPUFront" parent="Body/MuzzleFlashLeft" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.948, 0.517, 0.893 )
-
-[node name="CPUBack" parent="Body/MuzzleFlashLeft" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.948, 0.517, -0.97 )
-
 [node name="MuzzleFlashRight" type="Spatial" parent="Body"]
 
 [node name="Front" parent="Body/MuzzleFlashRight" instance=ExtResource( 2 )]
@@ -213,12 +189,6 @@ transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.948, 0.517, 0.893 )
 
 [node name="Back" parent="Body/MuzzleFlashRight" instance=ExtResource( 2 )]
 transform = Transform( 0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.948, 0.517, -0.968 )
-
-[node name="CPUFront" parent="Body/MuzzleFlashRight" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.948, 0.517, 0.893 )
-
-[node name="CPUBack" parent="Body/MuzzleFlashRight" instance=ExtResource( 12 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.948, 0.517, -0.97 )
 
 [node name="DriftParticles" type="Spatial" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
@@ -229,26 +199,11 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.886, 0.16, -1.634 )
 [node name="Right" parent="Body/DriftParticles" instance=ExtResource( 4 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.886, 0.16, -1.634 )
 
-[node name="DriftCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
-
-[node name="Left" parent="Body/DriftCPUParticles" instance=ExtResource( 11 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.886, 0.16, -1.634 )
-
-[node name="Right" parent="Body/DriftCPUParticles" instance=ExtResource( 11 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.886, 0.16, -1.634 )
-
 [node name="RocketParticles" type="Spatial" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
 
 [node name="Particles" parent="Body/RocketParticles" instance=ExtResource( 20 )]
 transform = Transform( -1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0.722921, -2.59606 )
-
-[node name="RocketCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
-
-[node name="CPUParticles" parent="Body/RocketCPUParticles" instance=ExtResource( 21 )]
-transform = Transform( -1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 0.723, -2.596 )
 
 [node name="ReverseRocketParticles" type="Spatial" parent="Body"]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
@@ -257,15 +212,6 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
 transform = Transform( 0.5, 0, 0, 0, 0.5, 0, 0, 0, 1, 0.721, 0.248, 2.534 )
 
 [node name="Right" parent="Body/ReverseRocketParticles" instance=ExtResource( 20 )]
-transform = Transform( 0.5, 0, 0, 0, 0.5, 0, 0, 0, 1, -0.72132, 0.247823, 2.53404 )
-
-[node name="ReverseRocketCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09971e-05, 0 )
-
-[node name="Left" parent="Body/ReverseRocketCPUParticles" instance=ExtResource( 21 )]
-transform = Transform( 0.5, 0, 0, 0, 0.5, 0, 0, 0, 1, 0.721, 0.248, 2.534 )
-
-[node name="Right" parent="Body/ReverseRocketCPUParticles" instance=ExtResource( 21 )]
 transform = Transform( 0.5, 0, 0, 0, 0.5, 0, 0, 0, 1, -0.72132, 0.247823, 2.53404 )
 
 [node name="HazeParticles" type="Spatial" parent="Body"]
@@ -416,11 +362,6 @@ collision_mask = 3
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.744903, 0 )
 
 [node name="Particles" parent="Body/AcidParticles" instance=ExtResource( 19 )]
-
-[node name="AcidCPUParticles" type="Spatial" parent="Body"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.744903, 0 )
-
-[node name="CPUParticles" parent="Body/AcidCPUParticles" instance=ExtResource( 25 )]
 
 [node name="SplitAudio" type="AudioStreamPlayer3D" parent="Body"]
 stream = ExtResource( 17 )
